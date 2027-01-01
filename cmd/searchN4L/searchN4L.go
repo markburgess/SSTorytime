@@ -73,15 +73,7 @@ func main() {
 
 	var search SST.SearchParameters
 
-	search_string := ""
-
-	for a := 0; a < len(args); a++ {
-		if strings.Contains(args[a]," ") {
-			search_string += fmt.Sprintf("\"%s\"",args[a]) + " "
-		} else {
-			search_string += args[a] + " "
-		}
-	}
+	search_string := JoinArgs(args)
 
 	search_string = SST.CheckRemindQuery(search_string)
 	search_string = SST.CheckHelpQuery(search_string)
@@ -92,6 +84,26 @@ func main() {
 	Search(sst,search,search_string)
 	SST.Close(sst)
 	return
+}
+
+//**************************************************************
+
+func JoinArgs(args []string) string {
+
+	// The shell removes the quotes around a text with spaces, so put them back,
+	// unless the argument has quotes of its own, e.g. '\from "!start!" \to "!target 1!"'
+
+	var search_string string
+
+	for a := 0; a < len(args); a++ {
+		if strings.Contains(args[a]," ") && !strings.Contains(args[a],"\"") {
+			search_string += fmt.Sprintf("\"%s\"",args[a]) + " "
+		} else {
+			search_string += args[a] + " "
+		}
+	}
+
+	return search_string
 }
 
 //**************************************************************

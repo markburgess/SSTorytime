@@ -807,7 +807,7 @@ func IsNPtrStr(s string) bool {
 
 	s = strings.TrimSpace(s)
 
-	if s[0] == '(' && s[len(s)-1] == ')' {
+	if s != "" && s[0] == '(' && s[len(s)-1] == ')' {
 		var a,b int = -1,-1
 		fmt.Sscanf(s,"(%d,%d)",&a,&b)
 		if a >= 0 && b >= 0 {
